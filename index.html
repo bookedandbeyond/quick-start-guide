@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booked &amp; Beyond — Workflow Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;700;800&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --slate:#2E2030;
+  --cherry:#CC3860;
+  --rose:#F4E2EC;
+  --white:#FCF8FA;
+}
+
+body{
+  background:var(--white);
+  color:var(--slate);
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  max-width:860px;
+  margin:0 auto;
+  padding:2.5rem 2rem 3rem;
+}
+
+/* HEADER */
+.header{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:end;
+  gap:1rem;
+  padding-bottom:1rem;
+  border-bottom:2px solid var(--cherry);
+  margin-bottom:1.75rem;
+}
+.header-logo{display:flex;align-items:center;gap:10px}
+.amp{font-family:'Raleway',sans-serif;font-weight:800;font-size:2rem;color:var(--cherry);line-height:1}
+.wordmark{border-left:1px solid #c0a0b0;padding-left:10px}
+.wordmark span{display:block;font-family:'Raleway',sans-serif;font-weight:700;font-size:9px;letter-spacing:0.45em;color:var(--slate);line-height:1.4}
+.wordmark-rule{height:1px;background:var(--cherry);margin:2px 0}
+.doc-title{font-family:'Raleway',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate)}
+.doc-title span{color:var(--cherry)}
+.header-meta{text-align:right;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#a080a0}
+
+/* GRID LAYOUT */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.full{grid-column:1 / -1}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--rose);border-radius:5px;padding:1rem 1.1rem}
+.card-dark{background:var(--slate);border-color:var(--slate)}
+
+.card-label{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--cherry);margin-bottom:0.4rem;font-family:'Outfit',sans-serif}
+.card-title{font-family:'Raleway',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:0.5rem}
+.card-dark .card-title{color:var(--rose)}
+.card-dark .card-label{color:var(--cherry)}
+
+/* STEP LIST */
+.steps{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.steps li{display:grid;grid-template-columns:22px 1fr;gap:0.5rem;align-items:start;font-size:0.83rem;color:#5a4c62}
+.step-n{width:22px;height:22px;border-radius:50%;background:var(--cherry);color:#fff;font-family:'Raleway',sans-serif;font-weight:800;font-size:0.7rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.steps li p{line-height:1.5}
+.steps li strong{color:var(--slate)}
+
+/* TIMING TABLE */
+.timing-table{width:100%;border-collapse:collapse;font-size:0.8rem}
+.timing-table th{font-family:'Raleway',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);background:var(--slate);padding:0.45rem 0.75rem;text-align:left}
+.timing-table td{padding:0.4rem 0.75rem;border-bottom:1px solid var(--rose);color:var(--slate);vertical-align:top}
+.timing-table tr:last-child td{border-bottom:none}
+.timing-table tr:nth-child(even) td{background:#fdf5f8}
+.day{font-family:'Raleway',sans-serif;font-weight:700;color:var(--cherry);white-space:nowrap}
+
+/* DESTINATION COLS */
+.dest-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.dest-card{background:#fff;border:1px solid var(--rose);border-radius:5px;overflow:hidden}
+.dest-head{background:var(--slate);padding:0.6rem 0.9rem;display:flex;align-items:center;gap:0.5rem}
+.dest-flag{font-size:1rem}
+.dest-name{font-family:'Raleway',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--rose)}
+.dest-body{padding:0.75rem 0.9rem}
+.dest-row{display:flex;justify-content:space-between;align-items:center;padding:0.25rem 0;border-bottom:1px solid var(--rose);font-size:0.78rem;gap:0.5rem}
+.dest-row:last-child{border-bottom:none}
+.dest-row-name{color:var(--slate)}
+.pill{display:inline-block;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:3px;padding:1px 6px;flex-shrink:0}
+.on{background:#d6f0e0;color:#1a5c35}
+.off{background:#fff0e0;color:#7a4a00}
+.tbd{background:#f0e0e0;color:#7a1a2a}
+
+/* PILL KEY */
+.pill-key{display:flex;gap:1rem;align-items:center;font-size:0.75rem;color:#8a6878;margin-bottom:1rem;flex-wrap:wrap}
+.pill-key span{display:flex;align-items:center;gap:4px}
+
+/* TIP */
+.tip{background:var(--rose);border-left:3px solid var(--cherry);border-radius:0 4px 4px 0;padding:0.6rem 0.85rem;font-size:0.8rem;color:var(--slate);line-height:1.55}
+.tip strong{font-family:'Raleway',sans-serif;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cherry);display:block;margin-bottom:0.2rem}
+
+/* SECTION LABEL */
+.section-label{font-size:9px;letter-spacing:0.45em;text-transform:uppercase;color:var(--cherry);margin-bottom:0.5rem;font-family:'Outfit',sans-serif}
+.divider{height:1px;background:var(--rose);margin:1.5rem 0}
+
+/* FOOTER */
+.footer{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid var(--rose);margin-top:1.75rem;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:#b090a8}
+.footer a{color:var(--cherry);text-decoration:none}
+
+@media print{
+  body{padding:1.5rem;font-size:12px}
+  @page{margin:1.5cm;size:A4 landscape}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div style="display:flex;align-items:center;gap:1.5rem">
+    <div class="header-logo">
+      <span class="amp">&amp;</span>
+      <div class="wordmark">
+        <span>BOOKED</span>
+        <div class="wordmark-rule"></div>
+        <span>BEYOND</span>
+      </div>
+    </div>
+    <div class="doc-title">Workflow <span>&amp;</span> Template<br>Cheat Sheet</div>
+  </div>
+  <div class="header-meta">Quick-start guide<br>bookedandbeyond.com</div>
+</header>
+
+<!-- ROW 1: HOW TO START + TIMING -->
+<div class="grid">
+
+  <!-- GETTING STARTED STEPS -->
+  <div class="card">
+    <div class="card-label">Getting started</div>
+    <div class="card-title">Apply a workflow in 4 steps</div>
+    <ol class="steps">
+      <li>
+        <div class="step-n">1</div>
+        <p>Go to <strong>Library → Workflows → Shared with Me</strong>. Find your destination folder and click <strong>Make a Copy</strong>.</p>
+      </li>
+      <li>
+        <div class="step-n">2</div>
+        <p>Open a trip → <strong>Automations → Add Workflow</strong>. Select the destination. Dates auto-populate from the trip start date.</p>
+      </li>
+      <li>
+        <div class="step-n">3</div>
+        <p>Check the dates. If any have passed, click the automation, switch trigger to <strong>Automation Added → After Event</strong>, and set a day offset.</p>
+      </li>
+      <li>
+        <div class="step-n">4</div>
+        <p>Activate only the automations that apply — <strong>Sort by Status</strong> to review. Toggle each relevant one to <strong>Active</strong>.</p>
+      </li>
+    </ol>
+  </div>
+
+  <!-- TIMING TABLE -->
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:0.75rem 1.1rem 0.6rem;border-bottom:1px solid var(--rose)">
+      <div class="card-label">Reference</div>
+      <div class="card-title" style="margin-bottom:0">Default trigger timings</div>
+    </div>
+    <table class="timing-table">
+      <thead>
+        <tr><th>Email type</th><th>Days before trip</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Inspiration</td><td class="day">150 days</td></tr>
+        <tr><td>Packing List</td><td class="day">120 days</td></tr>
+        <tr><td>Visa / Entry Requirements</td><td class="day">60 days</td></tr>
+        <tr><td>Transportation</td><td class="day">40 days</td></tr>
+        <tr><td>Money / Currency</td><td class="day">34 days</td></tr>
+        <tr><td>Must See &amp; Do</td><td class="day">30 days</td></tr>
+        <tr><td>VAT</td><td class="day">10 days</td></tr>
+        <tr><td>Booked / Pre-Post workflow</td><td class="day">Varies</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ROW 2: DESTINATIONS -->
+<div class="section-label">Destination workflows — activate only what applies to your client's trip</div>
+
+<div class="pill-key">
+  <span><span class="pill on">✓ Active</span> — on by default</span>
+  <span><span class="pill off">Activate</span> — toggle on per sub-destination</span>
+  <span><span class="pill tbd">TBD</span> — keep off until launch confirmed</span>
+</div>
+
+<div class="dest-cols">
+
+  <!-- UK -->
+  <div class="dest-card">
+    <div class="dest-head">
+      <span class="dest-flag">🇬🇧</span>
+      <span class="dest-name">United Kingdom</span>
+    </div>
+    <div class="dest-body">
+      <div class="dest-row"><span class="dest-row-name">UK / Scotland / London Inspiration</span><span class="pill off">Activate</span></div>
+      <div class="dest-row"><span class="dest-row-name">Packing List</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">ETA Requirement</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">UK Transportation</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">UK Currency</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">UK / London / Scotland Must See/Do</span><span class="pill off">Activate</span></div>
+      <div class="dest-row"><span class="dest-row-name">UK VAT Notice</span><span class="pill on">✓ Active</span></div>
+    </div>
+  </div>
+
+  <!-- FRANCE -->
+  <div class="dest-card">
+    <div class="dest-head">
+      <span class="dest-flag">🇫🇷</span>
+      <span class="dest-name">France</span>
+    </div>
+    <div class="dest-body">
+      <div class="dest-row"><span class="dest-row-name">France / Paris / Riviera / Monaco Inspiration</span><span class="pill off">Activate</span></div>
+      <div class="dest-row"><span class="dest-row-name">Packing List</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">ETIAS Requirement</span><span class="pill tbd">TBD</span></div>
+      <div class="dest-row"><span class="dest-row-name">France Transportation</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">Money Tips Paris</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">France / Paris / Riviera / Monaco Must See/Do</span><span class="pill off">Activate</span></div>
+      <div class="dest-row"><span class="dest-row-name">Euro VAT</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">EU New ESS</span><span class="pill tbd">TBD</span></div>
+    </div>
+  </div>
+
+  <!-- GREECE -->
+  <div class="dest-card">
+    <div class="dest-head">
+      <span class="dest-flag">🇬🇷</span>
+      <span class="dest-name">Greece</span>
+    </div>
+    <div class="dest-body">
+      <div class="dest-row"><span class="dest-row-name">Greece Inspiration</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">Packing List</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">ETIAS Requirement</span><span class="pill tbd">TBD</span></div>
+      <div class="dest-row"><span class="dest-row-name">Euro Currency</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">Greece Must See/Do</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">VAT</span><span class="pill on">✓ Active</span></div>
+      <div class="dest-row"><span class="dest-row-name">EU New ESS</span><span class="pill tbd">TBD</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 3: TIPS + TASKS -->
+<div class="grid">
+
+  <div style="display:flex;flex-direction:column;gap:0.75rem">
+    <div class="tip">
+      <strong>Short-lead trips</strong>
+      If the trip departs in less than 150 days, some automations won't fire. Switch trigger to <em>Automation Added → After Event</em> and set a day offset to bring them back into range.
+    </div>
+    <div class="tip">
+      <strong>Sub-destinations</strong>
+      France and UK have multiple sub-destination emails (Paris vs. France, London vs. Scotland). Activate only the ones that match where your client is going.
+    </div>
+    <div class="tip">
+      <strong>Auto-apply tags</strong>
+      Once comfortable, enable auto-apply: tag a trip <em>uk</em>, <em>france</em>, or <em>greece</em> and the workflow applies automatically.
+    </div>
+  </div>
+
+  <div class="card card-dark">
+    <div class="card-label">Every workflow includes</div>
+    <div class="card-title" style="margin-bottom:0.75rem">2 tasks (same for all destinations)</div>
+    <ol class="steps">
+      <li>
+        <div class="step-n" style="background:var(--cherry)">1</div>
+        <p style="color:#c4a8b8"><strong style="color:var(--rose)">Schedule send visa/eta email</strong><br>Due 7 days after task creation</p>
+      </li>
+      <li>
+        <div class="step-n" style="background:var(--cherry)">2</div>
+        <p style="color:#c4a8b8"><strong style="color:var(--rose)">Adjust &amp; activate automation timings</strong><br>Due 10 days after task creation</p>
+      </li>
+    </ol>
+    <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid rgba(204,56,96,0.25);font-size:0.78rem;color:#8a6070">
+      Use Task 2 as your reminder to go back into the workflow and toggle the right automations to Active.
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>Booked &amp; Beyond LLC · <a href="https://bookedandbeyond.com">bookedandbeyond.com</a></span>
+  <span>Questions? <a href="mailto:katie@bookedandbeyond.co">katie@bookedandbeyond.co</a></span>
+</footer>
+
+</body>
+</html>
